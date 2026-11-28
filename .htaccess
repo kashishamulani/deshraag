@@ -1,0 +1,10 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Serve any real file directly (css, js, images, fonts)
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [END]
+
+    # Admin pages + all APIs go to Laravel
+    RewriteRule ^(admin|api)(/|$) laravel.php [END]
+</IfModule>
